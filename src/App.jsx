@@ -38,8 +38,10 @@ export default function App() {
 
   function notify(message) {
     setToast(message);
-    window.alert(message);
-    setTimeout(() => setToast(""), 3200);
+
+    setTimeout(() => {
+      setToast("");
+    }, 3200);
   }
 
   if (!user && authPage === "register") {
@@ -53,6 +55,7 @@ export default function App() {
   return (
     <main className="app-shell">
       {toast && <div className="toast">{toast}</div>}
+
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">N</div>
@@ -80,7 +83,11 @@ export default function App() {
             <h1>{roleMeta[user.role].label} Dashboard</h1>
           </div>
 
-          <button className="icon-button" title="Notifications" onClick={() => setPanelOpen((value) => !value)}>
+          <button
+            className="icon-button"
+            title="Notifications"
+            onClick={() => setPanelOpen((value) => !value)}
+          >
             <Bell size={20} />
             {announcements.length > 0 && <span className="badge">{announcements.length}</span>}
           </button>
@@ -116,6 +123,7 @@ function NotificationPanel({ announcements }) {
   return (
     <section className="notification-panel">
       <strong>Notification panel</strong>
+
       {announcements.map((item) => (
         <div key={item.id}>
           <span>{item.title}</span>

@@ -16,7 +16,8 @@ export default function Reminders({ user, notify }) {
     api.reminders(user.id).then(setReminders);
   }, [user.id]);
 
-  const remaining = reminders.filter((item) => !item.completed).length;
+  const activeReminders = reminders.filter((item) => !item.completed);
+  const remaining = activeReminders.length;
 
   async function saveReminder(event) {
     event.preventDefault();
@@ -87,8 +88,8 @@ export default function Reminders({ user, notify }) {
       </form>
 
       <div className="list">
-        {reminders.map((reminder) => (
-          <article className={`row-card ${reminder.completed ? "done" : ""}`} key={reminder.id}>
+        {activeReminders.map((reminder) => (
+          <article className="row-card" key={reminder.id}>
             <div>
               <strong>{reminder.title}</strong>
               <span>
